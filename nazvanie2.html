@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Анкета абітурієнта</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        fieldset {
+            border: 2px solid #ccc;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            padding: 0 10px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056d2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Анкета для вступу на курси програмування</h1>
+
+    <form action="https://httpbin.org/post" method="POST">
+
+        <!-- Базова інформація -->
+        <fieldset>
+            <legend>Особиста інформація</legend>
+
+            <label for="name">ПІБ:</label>
+            <input type="text" id="name" name="name" placeholder="Введіть ПІБ" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+
+            <label for="phone">Номер телефону:</label>
+            <input type="tel" id="phone" name="phone" placeholder="+380XXXXXXXXX" required>
+
+            <label for="birth">Дата народження:</label>
+            <input type="date" id="birth" name="birth" required>
+
+            <label for="pass1">Пароль:</label>
+            <input type="password" id="pass1" name="password" required>
+
+            <label for="pass2">Підтвердження пароля:</label>
+            <input type="password" id="pass2" name="password_confirm" required>
+        </fieldset>
+
+        <!-- Інформація про навчання -->
+        <fieldset>
+            <legend>Інформація про навчання</legend>
+
+            <p>Оберіть рівень знань програмування:</p>
+            <label><input type="radio" name="level" value="beginner" required> Початківець</label>
+            <label><input type="radio" name="level" value="middle"> Середній</label>
+            <label><input type="radio" name="level" value="advanced"> Досвідчений</label>
+
+            <p>Які мови програмування ви вже вивчали:</p>
+            <label><input type="checkbox" name="langs" value="python"> Python</label>
+            <label><input type="checkbox" name="langs" value="javascript"> JavaScript</label>
+            <label><input type="checkbox" name="langs" value="c++"> C++</label>
+            <label><input type="checkbox" name="langs" value="java"> Java</label>
+
+            <label for="course">Курс, на який хочете записатися:</label>
+            <select id="course" name="course" required>
+                <option value="" disabled selected>Оберіть курс</option>
+                <option value="frontend">Frontend</option>
+                <option value="backend">Backend</option>
+                <option value="python">Python Developer</option>
+                <option value="qa">Тестування (QA)</option>
+            </select>
+
+            <label for="passport">Завантажити фото (паспорт або селфі):</label>
+            <input type="file" id="passport" name="passport" accept="image/*" required>
+
+            <label for="rating">Чи готові навчатися онлайн? (0 – ні, 10 – так)</label>
+            <input type="range" id="rating" name="online" min="0" max="10" value="5" oninput="output.value = rating.value">
+            <output id="output">5</output>
+
+            <label for="comment">Додаткові побажання:</label>
+            <textarea id="comment" name="comment" rows="4" placeholder="Ваші коментарі"></textarea>
+
+            <input type="hidden" name="promo" value="course2025">
+        </fieldset>
+
+        <div class="buttons">
+            <button type="submit">Надіслати заявку</button>
+            <button type="reset">Очистити форму</button>
+        </div>
+
+    </form>
+
+</body>
+</html>
